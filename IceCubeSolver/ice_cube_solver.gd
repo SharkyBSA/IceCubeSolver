@@ -7,26 +7,23 @@ var astar := AStar2D.new()
 var path_graph : Dictionary[Vector2i,PathGraphNode] = {}
 
 func _ready() -> void:
-	path_graph = compute_path_graph(terrain)
+	_compute_path_graph()
 
-static func compute_path_graph(tile_map : TileMapLayer) -> Dictionary[Vector2i,PathGraphNode]:
-	var return_val : Dictionary[Vector2i,PathGraphNode] = {}
-	var terrain_cells := tile_map.get_used_cells()
+func _compute_path_graph() -> void:
+	path_graph.clear()
+	var terrain_cells := terrain.get_used_cells()
 	
 	for cell in terrain_cells:
-		return_val[cell] = PathGraphNode.new()
-		return_val[cell].position = cell
+		path_graph[cell] = PathGraphNode.new()
+		path_graph[cell].position = cell
 	
-	return_val = build_path_graph_direction(return_val,tile_map,Vector2i.RIGHT)
-	return_val = build_path_graph_direction(return_val,tile_map,Vector2i.DOWN)
+	_build_path_graph_direction(Vector2i.RIGHT)
+	_build_path_graph_direction(Vector2i.DOWN)
 	
-	return return_val
 
-static func build_path_graph_direction(	partial_path_graph : Dictionary[Vector2i,PathGraphNode], 
-										tile_map : TileMapLayer,
-										direction : Vector2i) -> Dictionary[Vector2i,PathGraphNode]:
+func _build_path_graph_direction(direction : Vector2i) -> void:
 	var neighbor : TileSet.CellNeighbor
-	var terrain_cells := tile_map.get_used_cells()
+	var terrain_cells := terrain.get_used_cells()
 	match direction:
 		Vector2i.RIGHT:
 			neighbor = TileSet.CELL_NEIGHBOR_RIGHT_SIDE
@@ -37,7 +34,7 @@ static func build_path_graph_direction(	partial_path_graph : Dictionary[Vector2i
 		Vector2i.DOWN:
 			neighbor = TileSet.CELL_NEIGHBOR_BOTTOM_SIDE
 		_:
-			return partial_path_graph
+			return
 			
 	terrain_cells.sort_custom(_is_smaller_direction.bind(direction))
 	var start_cell := Vector2i.MIN
@@ -47,17 +44,15 @@ static func build_path_graph_direction(	partial_path_graph : Dictionary[Vector2i
 		if start_cell == Vector2i.MIN:
 			start_cell = cell
 			
-		partial_path_graph[cell].reachable[-direction]=start_cell
-		if tile_map.get_cell_tile_data(cell).get_terrain_peering_bit(neighbor) == 0:
+		path_graph[cell].reachable[-direction]=start_cell
+		if terrain.get_cell_tile_data(cell).get_terrain_peering_bit(neighbor) == 0:
 			end_cell_reachable_by.append(cell)
 		else:
 			for traversed_cell in end_cell_reachable_by:
-				partial_path_graph[traversed_cell].reachable[direction]=cell
-			partial_path_graph[cell].reachable[direction] = cell
+				path_graph[traversed_cell].reachable[direction]=cell
+			path_graph[cell].reachable[direction] = cell
 			end_cell_reachable_by.clear()
 			start_cell = Vector2i.MIN
-			
-	return partial_path_graph
 
 static func _is_smaller_direction(posa : Vector2, posb: Vector2, direction : Vector2) ->bool:
 	direction = direction.normalized()
