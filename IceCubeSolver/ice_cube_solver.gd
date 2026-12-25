@@ -53,14 +53,14 @@ func _build_path_graph_direction(direction : Vector2i) -> void:
 	for cell in terrain_cells:
 		if start_cell == Vector2i.MIN:
 			start_cell = cell
-			
-		path_graph[cell].reachable[-direction]=start_cell
+		else:
+			path_graph[cell].reachable[-direction]=start_cell
+
 		if terrain.get_cell_tile_data(cell).get_terrain_peering_bit(neighbor) == 0:
 			end_cell_reachable_by.append(cell)
 		else:
 			for traversed_cell in end_cell_reachable_by:
 				path_graph[traversed_cell].reachable[direction]=cell
-			path_graph[cell].reachable[direction] = cell
 			end_cell_reachable_by.clear()
 			start_cell = Vector2i.MIN
 
@@ -69,7 +69,7 @@ func _configure_astar() -> void:
 		astar.add_point(path_graph[cell].graph_id,cell)
 	
 	for cell in path_graph:
-		for reachable_cell in path_graph[cell].reachable:
+		for reachable_cell in path_graph[cell].reachable.values():
 			astar.connect_points(path_graph[cell].graph_id,path_graph[reachable_cell].graph_id,false)
 	
 

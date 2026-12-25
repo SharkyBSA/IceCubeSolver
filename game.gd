@@ -1,20 +1,37 @@
 extends Node2D
 @onready var glace: TileMapLayer = %Glace
+
+@onready var ice_cube_solver: IceCubeSolver = %IceCubeSolver
+@onready var ice_cube_solver_display: IceCubeSolverDisplay = %IceCubeSolverDisplay
+
+@onready var show_reachable_btn: Button = %ShowReachableBtn
+@onready var solve_btn: Button = %SolveBtn
 @onready var position_lbl: Label = %PositionLbl
 @onready var toplbl: Label = %Toplbl
 @onready var down_lbl: Label = %DownLbl
 @onready var righ_lbl: Label = %RighLbl
 @onready var left_lbl: Label = %LeftLbl
-@onready var ice_cube_solver: IceCubeSolver = %IceCubeSolver
-@onready var ice_cube_solver_display: IceCubeSolverDisplay = %IceCubeSolverDisplay
+
+@onready var show_reachable := show_reachable_btn.button_pressed
+
+var start := Vector2i(5,3)
+var finish := Vector2i(13,7)
 
 func _ready() -> void:
-	pass
+	show_reachable_btn.toggled.connect(func(toggled:bool)->void:
+		show_reachable = toggled
+		ice_cube_solver_display.display_reachable(Vector2i.MIN)
+		)
+	
+	solve_btn.pressed.connect(func()->void:
+		ice_cube_solver_display.display_solution(start,finish)
+		)
 	
 func _process(_delta: float) -> void:
 	var mouse_pos_l := glace.get_local_mouse_position()
 	var mouse_pos_t = glace.local_to_map(mouse_pos_l)
-	ice_cube_solver_display.display_reachable(mouse_pos_t)
+	if show_reachable:
+		ice_cube_solver_display.display_reachable(mouse_pos_t)
 	
 
 func _update_labels() -> void:
