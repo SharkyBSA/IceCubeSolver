@@ -7,19 +7,29 @@ var astar := AStar2D.new()
 var path_graph : Dictionary[Vector2i,PathGraphNode] = {}
 
 func _ready() -> void:
-	_compute_path_graph()
+	compute_path_graph()
 
-func _compute_path_graph() -> void:
+func compute_path_graph() -> void:
 	path_graph.clear()
 	var terrain_cells := terrain.get_used_cells()
 	
+	var terrain_size : Vector2i = terrain.get_used_rect().size
+
 	for cell in terrain_cells:
 		path_graph[cell] = PathGraphNode.new()
 		path_graph[cell].position = cell
+		path_graph[cell].graph_id = terrain_size.x*cell.y+cell.x
 	
 	_build_path_graph_direction(Vector2i.RIGHT)
 	_build_path_graph_direction(Vector2i.DOWN)
+	_configure_astar()
+
+func solve_puzzle(from: Vector2i, to: Vector2i) -> PackedVector2Array:
 	
+	if not path_graph.has(from) || not path_graph.has(to):
+		return []
+	
+	return astar.get_point_path(path_graph[from].graph_id,path_graph[to].graph_id)
 
 func _build_path_graph_direction(direction : Vector2i) -> void:
 	var neighbor : TileSet.CellNeighbor
@@ -54,6 +64,15 @@ func _build_path_graph_direction(direction : Vector2i) -> void:
 			end_cell_reachable_by.clear()
 			start_cell = Vector2i.MIN
 
+func _configure_astar() -> void:
+	for cell in path_graph:
+		astar.add_point(path_graph[cell].graph_id,cell)
+	
+	for cell in path_graph:
+		for reachable_cell in path_graph[cell].reachable:
+			astar.connect_points(path_graph[cell].graph_id,path_graph[reachable_cell].graph_id,false)
+	
+
 static func _is_smaller_direction(posa : Vector2, posb: Vector2, direction : Vector2) ->bool:
 	direction = direction.normalized()
 	var ortho_dir_3d := Vector3(direction.x,direction.y,0).cross(Vector3(0,0,-1))
@@ -70,6 +89,7 @@ static func _is_smaller_direction(posa : Vector2, posb: Vector2, direction : Vec
 		return posa.dot(direction) < posb.dot(direction)
 
 class PathGraphNode :
+	var graph_id : int
 	var position : Vector2i
 	var reachable : Dictionary[Vector2i,Vector2i] = {}
 	#var reached_by : Dictionary[Vector2i,Array] = {}
