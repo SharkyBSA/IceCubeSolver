@@ -27,6 +27,7 @@ tile_map_data = PackedByteArray("AAASAA0AAQAIAA0AAAASAAwAAQAIAAwAAAASAAsAAQAGABA
 tile_set = ExtResource("3_nds08")
 
 [node name="Penguin" parent="." unique_id=565615931 node_paths=PackedStringArray("terrain") instance=ExtResource("4_5l446")]
+unique_name_in_owner = true
 position = Vector2(80, 48)
 scale = Vector2(0.6, 0.6)
 terrain = NodePath("../Glace")

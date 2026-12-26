@@ -12,25 +12,13 @@ size = Vector2(16, 16)
 atlas = ExtResource("1_q7uoa")
 region = Rect2(0, 64, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eow3j"]
-atlas = ExtResource("1_q7uoa")
-region = Rect2(0, 0, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhcbd"]
 atlas = ExtResource("1_q7uoa")
 region = Rect2(0, 80, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f1jbl"]
-atlas = ExtResource("1_q7uoa")
-region = Rect2(0, 16, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_vaj68"]
 atlas = ExtResource("1_q7uoa")
 region = Rect2(0, 96, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i2p71"]
-atlas = ExtResource("1_q7uoa")
-region = Rect2(0, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j5wjh"]
 atlas = ExtResource("1_q7uoa")
@@ -97,35 +85,26 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ryrav")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eow3j")
 }],
 "loop": 0,
 "name": &"bump_down",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qhcbd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f1jbl")
 }],
 "loop": 0,
 "name": &"bump_side",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vaj68")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i2p71")
 }],
 "loop": 0,
 "name": &"bump_up",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -226,7 +205,6 @@ process_material = ExtResource("3_vw1df")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1103472385]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_lpq45")
-animation = &"bump_down"
+animation = &"bump_up"
 autoplay = "idle_side"
-speed_scale = 0.8
-offset = Vector2(8, 8)
+centered = false

@@ -26,6 +26,8 @@ func _ready() -> void:
 	solve_btn.pressed.connect(func()->void:
 		ice_cube_solver_display.display_solution(start,finish)
 		)
+		
+	%Penguin.bump()
 	
 func _process(_delta: float) -> void:
 	var mouse_pos_l := glace.get_local_mouse_position()
