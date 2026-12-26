@@ -15,7 +15,7 @@ extends Node2D
 @onready var show_reachable := show_reachable_btn.button_pressed
 
 var start := Vector2i(5,3)
-var finish := Vector2i(13,7)
+var finish := Vector2i(10,8)
 
 func _ready() -> void:
 	show_reachable_btn.toggled.connect(func(toggled:bool)->void:

@@ -1,0 +1,48 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dikoys3mc3lmc"]
+
+[sub_resource type="Curve" id="Curve_wusd2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.72727275, 1), -0.7209744, -0.7209744, 0, 0, Vector2(0.987013, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wmcn6"]
+curve = SubResource("Curve_wusd2")
+
+[sub_resource type="Gradient" id="Gradient_lpq45"]
+offsets = PackedFloat32Array(0, 0.5625)
+colors = PackedColorArray(0.45985678, 0.45985678, 0.45985678, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dp7fp"]
+gradient = SubResource("Gradient_lpq45")
+
+[sub_resource type="Curve" id="Curve_wmcn6"]
+_limits = [0.0, 7.0, 0.0, 1.0]
+_data = [Vector2(0, 4.382023), 0.0, 0.0, 0, 0, Vector2(0.35064942, 7), 0.0, 0.0, 0, 0, Vector2(0.71428573, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_aa4gv"]
+curve = SubResource("Curve_wmcn6")
+
+[sub_resource type="Curve" id="Curve_eh4xt"]
+_data = [Vector2(0.006493509, 0.5393259), 0.0, 0.0, 0, 0, Vector2(0.2922078, 1), 0.0, 0.0, 0, 0, Vector2(0.6298701, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_fis4q"]
+curve = SubResource("Curve_eh4xt")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6, 3, 1)
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_fis4q")
+color_initial_ramp = SubResource("GradientTexture1D_dp7fp")
+alpha_curve = SubResource("CurveTexture_wmcn6")
+emission_curve = SubResource("CurveTexture_aa4gv")
