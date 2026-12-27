@@ -24,7 +24,8 @@ func _ready() -> void:
 		)
 	
 	solve_btn.pressed.connect(func()->void:
-		ice_cube_solver_display.display_solution(start,finish)
+		var penguin_pos_t := glace.local_to_map(glace.to_local(%Penguin.global_position))
+		ice_cube_solver_display.display_solution(penguin_pos_t,finish)
 		)
 		
 	%Penguin.bump()
